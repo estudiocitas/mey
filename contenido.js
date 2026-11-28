@@ -19,73 +19,7 @@ var MUSCLES = {
   antebrazos: { es: "Antebrazos", en: "Forearms", pt: "Antebraços", regions: ["forearm-left", "forearm-right", "forearm-flexors-left", "forearm-extensors-left", "forearm-flexors-right", "forearm-extensors-right"] }
 };
 
-var EXERCISES = [
-  {
-    id: "sentadilla",
-    name: { es: "Sentadilla con barra", en: "Barbell squat", pt: "Agachamento com barra" },
-    equip: { es: "Barra, discos y rack", en: "Barbell, plates and rack", pt: "Barra, anilhas e rack" },
-    sets: 4, reps: 8, rir: 2, mapView: "front",
-    primary: ["cuadriceps", "gluteos"],
-    secondary: ["aductores", "isquiotibiales", "lumbares", "abdomen"],
-    tech: {
-      es: ["Barra sobre el trapecio, pies firmes al ancho de los hombros.", "Baja como si te sentaras, con el pecho abierto y la espalda recta.", "Empuja el suelo con todo el pie hasta extender las piernas.", "Rodillas en la misma línea que las puntas de los pies."],
-      en: ["Bar on your upper back (traps), feet firm at shoulder width.", "Sit back and down with your chest up and back flat.", "Push the floor away with your whole foot until your legs extend.", "Keep your knees tracking in line with your toes."],
-      pt: ["Barra sobre o trapézio, pés firmes na largura dos ombros.", "Desça como se fosse sentar, com o peito aberto e as costas retas.", "Empurre o chão com o pé inteiro até estender as pernas.", "Joelhos na mesma linha das pontas dos pés."]
-    }
-  },
-  {
-    id: "peso-muerto",
-    name: { es: "Peso muerto rumano", en: "Romanian deadlift", pt: "Levantamento terra romeno" },
-    equip: { es: "Barra o mancuernas", en: "Barbell or dumbbells", pt: "Barra ou halteres" },
-    sets: 3, reps: 10, rir: 2, mapView: "back",
-    primary: ["isquiotibiales", "gluteos"],
-    secondary: ["lumbares", "trapecio", "antebrazos"],
-    tech: {
-      es: ["Rodillas casi rectas, con una flexión mínima y fija.", "Empuja la cadera hacia atrás y desliza la barra pegada a las piernas.", "Baja hasta sentir el estiramiento detrás de los muslos, sin redondear la espalda.", "Sube apretando los glúteos, sin tirar de la zona lumbar."],
-      en: ["Knees nearly straight, with a small, fixed bend.", "Push your hips back and slide the bar close to your legs.", "Lower until you feel the stretch behind your thighs, without rounding your back.", "Stand up by squeezing your glutes, not by pulling with your lower back."],
-      pt: ["Joelhos quase retos, com uma flexão mínima e fixa.", "Leve o quadril para trás e deslize a barra rente às pernas.", "Desça até sentir o alongamento atrás das coxas, sem arredondar as costas.", "Suba contraindo os glúteos, sem puxar com a lombar."]
-    }
-  },
-  {
-    id: "press-banca",
-    name: { es: "Press de banca con mancuernas", en: "Dumbbell bench press", pt: "Supino com halteres" },
-    equip: { es: "Mancuernas y banca plana", en: "Dumbbells and flat bench", pt: "Halteres e banco reto" },
-    sets: 3, reps: 10, rir: 1, mapView: "front",
-    primary: ["pecho"],
-    secondary: ["hombros", "triceps"],
-    tech: {
-      es: ["Pies firmes en el suelo y omóplatos pegados a la banca.", "Baja las mancuernas a la altura del pecho, con los codos a unos 45°.", "Empuja hacia arriba sin chocar las mancuernas.", "Controla la bajada: dos segundos bajando, uno empujando."],
-      en: ["Feet firm on the floor and shoulder blades pinned to the bench.", "Lower the dumbbells to chest height, elbows at about 45°.", "Press up without clashing the dumbbells together.", "Control the way down: two seconds down, one pressing up."],
-      pt: ["Pés firmes no chão e escápulas encostadas no banco.", "Desça os halteres até a altura do peito, com os cotovelos a uns 45°.", "Empurre para cima sem bater os halteres.", "Controle a descida: dois segundos descendo, um empurrando."]
-    }
-  },
-  {
-    id: "remo",
-    name: { es: "Remo con mancuerna a una mano", en: "One-arm dumbbell row", pt: "Remada unilateral com halter" },
-    equip: { es: "Mancuerna y banca", en: "Dumbbell and bench", pt: "Halter e banco" },
-    sets: 3, reps: 12, rir: 2, mapView: "back", perSide: true,
-    primary: ["espalda"],
-    secondary: ["biceps", "hombros", "trapecio"],
-    tech: {
-      es: ["Una rodilla y una mano apoyadas en la banca, espalda plana como una mesa.", "Tira de la mancuerna hacia la cadera, no hacia el pecho.", "Aprieta la espalda un segundo arriba.", "Baja despacio hasta estirar el brazo del todo."],
-      en: ["One knee and one hand on the bench, back flat like a table.", "Pull the dumbbell toward your hip, not your chest.", "Squeeze your back for a second at the top.", "Lower slowly until your arm is fully stretched."],
-      pt: ["Um joelho e uma mão apoiados no banco, costas retas como uma mesa.", "Puxe o halter em direção ao quadril, não ao peito.", "Contraia as costas por um segundo lá em cima.", "Desça devagar até esticar o braço por completo."]
-    }
-  },
-  {
-    id: "plancha",
-    name: { es: "Plancha", en: "Plank", pt: "Prancha" },
-    equip: { es: "Sin equipo · colchoneta", en: "No equipment · mat", pt: "Sem equipamento · colchonete" },
-    sets: 3, reps: 40, rir: 0, mapView: "front", timed: true,
-    primary: ["abdomen"],
-    secondary: ["gluteos", "hombros"],
-    tech: {
-      es: ["Antebrazos en el suelo, codos debajo de los hombros.", "Cuerpo en línea recta de la cabeza a los talones.", "Aprieta abdomen y glúteos todo el tiempo.", "Respira sin dejar caer la cadera."],
-      en: ["Forearms on the floor, elbows under your shoulders.", "Body in one straight line from head to heels.", "Brace your abs and glutes the whole time.", "Breathe without letting your hips drop."],
-      pt: ["Antebraços no chão, cotovelos embaixo dos ombros.", "Corpo em linha reta da cabeça aos calcanhares.", "Contraia abdômen e glúteos o tempo todo.", "Respire sem deixar o quadril cair."]
-    }
-  }
-];
+/* La biblioteca de ejercicios (EXERCISES) está en ejercicios.js. */
 
 var MACROS = [
   { v: "1.420", l: { es: "Calorías · meta 1.850 kcal", en: "Calories · goal 1,850 kcal", pt: "Calorias · meta 1.850 kcal" }, pct: 77, green: false },
